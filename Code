@@ -1,0 +1,30 @@
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+# Sample dataset
+data = {
+    "size_sqft": [500, 800, 1200, 1500, 2000],
+    "bedrooms": [1, 2, 2, 3, 4],
+    "price": [1000000, 1500000, 2000000, 2500000, 3500000]
+}
+
+df = pd.DataFrame(data)
+
+# Features and target
+X = df[["size_sqft", "bedrooms"]]
+y = df["price"]
+
+# Train model
+model = LinearRegression()
+model.fit(X, y)
+
+print("✅ Model trained successfully!\n")
+
+# User input
+size = float(input("Enter house size (sqft): "))
+bedrooms = int(input("Enter number of bedrooms: "))
+
+# Prediction
+prediction = model.predict([[size, bedrooms]])
+
+print(f"\n🏡 Estimated Price: ₹{prediction[0]:,.2f}")
